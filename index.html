@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春招 0.5 年衔接班 · 小程序页面原型</title>
+<style>
+
+:root{
+  --orange:#F47B20;
+  --orange-light:#FFF1E6;
+  --orange-dark:#D96410;
+  --navy:#1B3A5C;
+  --navy-dark:#12283F;
+  --navy-light:#2A5178;
+  --text:#333;
+  --text-light:#666;
+  --bg:#fff;
+  --radius:12px;
+  --shadow:0 4px 20px rgba(27,58,92,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);background:var(--bg);line-height:1.7;
+  max-width:750px;margin:0 auto;overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+section{padding:48px 20px;}
+h2{font-size:26px;color:var(--navy);text-align:center;line-height:1.4;margin-bottom:8px;font-weight:800;}
+.sub{text-align:center;color:var(--text-light);font-size:14px;margin-bottom:28px;}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;padding:4px 12px;border-radius:20px;letter-spacing:1px;}
+
+/* ===== 吸顶导航 ===== */
+.nav{position:sticky;top:0;z-index:999;background:var(--navy);display:flex;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;}
+.nav a{color:#fff;font-size:13px;padding:12px 14px;flex-shrink:0;opacity:.85;}
+.nav a:active{background:var(--orange);opacity:1;}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;padding:0;color:#fff;text-align:center;
+  background:linear-gradient(160deg,var(--navy-dark) 0%,var(--navy) 45%,#20456b 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(244,123,32,.25),transparent 45%),
+    radial-gradient(circle at 80% 70%,rgba(64,156,255,.2),transparent 45%);
+}
+.hero-inner{position:relative;padding:56px 20px 44px;}
+.hero .brand{font-size:14px;letter-spacing:3px;opacity:.8;margin-bottom:18px;}
+.hero h1{font-size:30px;line-height:1.35;font-weight:900;letter-spacing:1px;}
+.hero h1 span{color:var(--orange);}
+.hero .from{margin:18px auto 22px;display:inline-block;border:1px solid var(--orange);color:var(--orange);padding:6px 22px;border-radius:30px;font-size:15px;letter-spacing:2px;}
+.hero p{font-size:14px;opacity:.9;line-height:1.9;max-width:520px;margin:0 auto;}
+.hero .btns{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-block;padding:13px 30px;border-radius:30px;font-size:15px;font-weight:700;}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(244,123,32,.4);}
+.btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff;}
+.btn:active{transform:scale(.97);}
+
+/* ===== 通用卡片 ===== */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:16px;}
+.list li{list-style:none;padding-left:26px;position:relative;margin-bottom:12px;font-size:15px;}
+.list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--orange);font-weight:900;}
+.notice{background:var(--orange-light);border-left:4px solid var(--orange);border-radius:8px;padding:16px;font-size:14px;color:#8a4b12;}
+.notice b{color:var(--orange-dark);}
+
+/* ===== 断层表 ===== */
+.gap-wrap{background:var(--navy);border-radius:var(--radius);padding:20px;color:#fff;}
+.gap{background:rgba(255,255,255,.07);border-radius:10px;padding:16px;margin-bottom:12px;}
+.gap:last-child{margin-bottom:0;}
+.gap h4{color:var(--orange);font-size:16px;margin-bottom:6px;}
+.gap .row{font-size:13px;opacity:.85;margin-bottom:4px;}
+.gap .row b{color:#8fd0ff;font-weight:600;}
+.conclusion{margin-top:18px;background:var(--orange);color:#fff;text-align:center;padding:14px;border-radius:10px;font-size:15px;font-weight:700;}
+
+/* ===== 方向卡 ===== */
+.direction{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px;}
+.direction-head{padding:24px 20px;color:#fff;}
+.direction-head.tech{background:linear-gradient(135deg,var(--navy) 0%,#20456b 100%);}
+.direction-head.jp{background:linear-gradient(135deg,#c94f4f 0%,#a83a3a 100%);}
+.direction-head h3{font-size:22px;margin:10px 0 6px;font-weight:900;}
+.direction-head p{font-size:14px;opacity:.9;}
+.direction-body{padding:20px;background:#fff;}
+.mod{border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:12px;}
+.mod h5{color:var(--navy);font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.mod h5::before{content:"";width:4px;height:14px;background:var(--orange);border-radius:2px;}
+.mod p{font-size:13.5px;color:var(--text-light);}
+.schools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.schools span{background:var(--orange-light);color:var(--orange-dark);font-size:12.5px;padding:5px 12px;border-radius:20px;}
+.lab-note{background:var(--navy);color:#fff;border-radius:10px;padding:16px;font-size:13.5px;margin-top:16px;}
+.lab-note b{color:var(--orange);}
+
+/* ===== 升学路径 ===== */
+.path{background:var(--navy);border-radius:var(--radius);padding:20px;color:#fff;}
+.path-col{margin-bottom:18px;}
+.path-col:last-child{margin-bottom:0;}
+.path-col h4{background:var(--orange);display:inline-block;padding:5px 16px;border-radius:6px;font-size:15px;margin-bottom:10px;}
+.path-col ul{list-style:none;}
+.path-col li{font-size:13.5px;padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed rgba(255,255,255,.15);opacity:.9;}
+.path-col li::before{content:"›";position:absolute;left:0;color:var(--orange);}
+
+/* ===== 六宫格 ===== */
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g6{background:#fff;border-radius:10px;padding:16px;box-shadow:var(--shadow);}
+.g6 .ico{width:38px;height:38px;border-radius:50%;background:var(--orange-light);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px;font-weight:900;}
+.g6 p{font-size:13px;color:var(--text-light);line-height:1.6;}
+.g6 b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px;}
+
+/* ===== 师资 ===== */
+.teacher{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;}
+.teacher h3{color:#fff;font-size:19px;margin-bottom:12px;}
+.teacher .t-item{border-left:3px solid var(--orange);padding-left:14px;margin-bottom:14px;}
+.teacher .t-item b{color:var(--orange);font-size:15px;}
+.teacher .t-item p{font-size:13.5px;opacity:.85;}
+.craft{margin-top:16px;border:1px dashed var(--orange);border-radius:10px;padding:14px;font-size:13.5px;color:#ffd9b8;}
+
+/* ===== 双引擎 ===== */
+.engine{display:grid;grid-template-columns:1fr;gap:14px;}
+.eng{background:#fff;border-radius:10px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--orange);}
+.eng h4{color:var(--navy);font-size:16px;margin-bottom:8px;}
+.eng p{font-size:13.5px;color:var(--text-light);}
+.slogan{margin-top:22px;text-align:center;background:var(--navy);color:#fff;padding:22px;border-radius:var(--radius);}
+.slogan b{color:var(--orange);font-size:17px;line-height:1.7;display:block;}
+
+/* ===== 表格 ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+.tbl th{background:var(--navy);color:#fff;padding:11px 8px;font-size:13.5px;}
+.tbl td{padding:11px 8px;border-bottom:1px solid #f0f0f0;text-align:center;}
+.tbl tr td:first-child{background:#fafafa;font-weight:700;color:var(--navy);text-align:left;padding-left:12px;}
+.scholar{margin-top:18px;background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);color:#fff;border-radius:10px;padding:18px;text-align:center;}
+.scholar b{font-size:17px;}
+
+/* ===== 开放日 ===== */
+.open-day{background:var(--navy);border-radius:var(--radius);padding:22px;color:#fff;text-align:center;}
+.open-day h3{color:#fff;font-size:20px;margin-bottom:14px;}
+.od-item{background:rgba(255,255,255,.08);border-radius:10px;padding:14px;margin-bottom:10px;text-align:left;font-size:14px;}
+.od-item b{color:var(--orange);}
+
+/* ===== 表单 ===== */
+.form-wrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:14px;color:var(--navy);font-weight:700;margin-bottom:6px;}
+.field label i{color:#e74c3c;font-style:normal;}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid #e3e3e3;border-radius:8px;font-size:15px;background:#fafafa;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange);background:#fff;}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-group label{
+  flex:1;min-width:100px;text-align:center;border:1px solid #e3e3e3;border-radius:8px;padding:11px;font-size:14px;font-weight:400;margin:0;cursor:pointer;background:#fafafa;
+}
+.radio-group input{display:none;}
+.radio-group input:checked + span{color:var(--orange);font-weight:700;}
+.radio-group label:has(input:checked){border-color:var(--orange);background:var(--orange-light);}
+.submit{width:100%;padding:15px;background:var(--orange);color:#fff;border:none;border-radius:30px;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(244,123,32,.35);}
+.submit:active{transform:scale(.98);}
+.privacy{font-size:12px;color:#999;text-align:center;margin-top:12px;}
+
+/* ===== 页脚 ===== */
+footer{background:var(--navy-dark);color:#fff;padding:28px 20px 36px;text-align:center;font-size:13px;}
+footer .f-line{margin-bottom:8px;opacity:.85;}
+footer .f-copy{margin-top:16px;font-size:11.5px;opacity:.5;}
+
+/* ===== 底部固定条 ===== */
+.fixed-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:998;max-width:750px;margin:0 auto;
+  background:#fff;border-top:1px solid #eee;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  box-shadow:0 -4px 16px rgba(0,0,0,.08);
+}
+.fixed-bar .txt{flex:1;font-size:12px;color:var(--text-light);line-height:1.4;}
+.fixed-bar .txt b{display:block;color:var(--orange);font-size:14px;}
+.fixed-bar a{background:var(--orange);color:#fff;padding:11px 24px;border-radius:24px;font-size:15px;font-weight:700;}
+body{padding-bottom:70px;}
+@media(max-width:380px){
+  .hero h1{font-size:25px;}
+  h2{font-size:23px;}
+  .grid6{grid-template-columns:1fr;}
+}
+
+</style>
+<style>
+/* ============ 原型外壳（不改动原稿，只在外层覆盖） ============ */
+body.proto-body{max-width:none;margin:0;padding:0;background:#eef0f3;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+.proto-top{max-width:1320px;margin:0 auto;padding:26px 32px 6px;}
+.proto-top h1{font-size:19px;color:#1b3a5c;margin:0 0 6px;font-weight:800;}
+.proto-top p{font-size:12.5px;color:#7a8694;margin:0;line-height:1.7;}
+.proto-stage{display:flex;justify-content:center;align-items:flex-start;padding:32px 32px 48px;max-width:1320px;margin:0 auto;}
+.proto-left{display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0;}
+.phone-label{font-size:12px;color:#8a95a3;letter-spacing:1px;}
+.phone{width:414px;height:850px;background:#1c1c1e;border:9px solid #1c1c1e;border-radius:54px;box-shadow:0 22px 54px rgba(18,40,63,.22);position:relative;flex-shrink:0;}
+.phone-screen{position:relative;height:100%;background:#fff;border-radius:45px;overflow:hidden;display:flex;flex-direction:column;}
+.status-bar{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#fff;position:relative;z-index:1001;font-size:13px;font-weight:700;color:#1b3a5c;}
+.status-bar .sys{display:flex;align-items:center;gap:6px;}
+.capsule{position:absolute;right:11px;top:6px;width:87px;height:32px;border:1px solid rgba(27,58,92,.10);border-radius:16px;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:space-around;z-index:1002;color:#1b3a5c;font-size:15px;line-height:1;}
+.capsule .sep{width:1px;height:16px;background:rgba(27,58,92,.16);}
+.capsule .dot{font-size:17px;transform:translateY(-1px);}
+/* 导航放在首屏下方，横向深色方形 tab；滚动时吸顶 */
+.phone .nav-wrap{position:sticky;top:0;z-index:1000;background:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.phone .nav{position:static;display:block;width:100%;max-width:none;padding:0;background:var(--navy);border-radius:0;box-shadow:none;overflow:hidden;white-space:nowrap;}
+.phone .nav-track{display:flex;flex-direction:row;gap:0;width:max-content;transform:translateX(0);transition:transform .32s ease;}
+.phone .nav a{display:inline-block;flex:0 0 auto;width:auto;padding:13px 14px;font-size:12px;line-height:1.3;text-align:center;color:rgba(255,255,255,.82);opacity:1;background:transparent;border:none;border-radius:0;}
+.phone .nav a:active,.phone .nav a.active{background:var(--orange);color:#fff;opacity:1;}
+/* 左右滑引导：贴在 tab 两端的规矩 < / > 符号，提示两边都还有内容；吸顶时同样可见 */
+.phone .nav-next,.phone .nav-prev{position:absolute;top:0;bottom:0;width:38px;border:none;color:var(--orange);cursor:pointer;z-index:2;display:flex;align-items:center;}
+.phone .nav-next{right:0;background:linear-gradient(90deg,rgba(27,58,92,0),var(--navy) 62%);justify-content:flex-end;padding:0 8px 0 0;}
+.phone .nav-prev{left:0;background:linear-gradient(270deg,rgba(27,58,92,0),var(--navy) 62%);justify-content:flex-start;padding:0 0 0 8px;}
+.phone .nav-next svg,.phone .nav-prev svg{width:16px;height:20px;}
+.phone .nav-next.hidden,.phone .nav-prev.hidden{display:none;}
+.scroll-area{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;padding-bottom:24px;scrollbar-width:none;}
+.scroll-area::-webkit-scrollbar{display:none;}
+.phone .fixed-bar{position:static;max-width:none;margin:0;width:100%;flex:0 0 auto;}
+.home-bar{height:20px;flex:0 0 20px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;z-index:1001;}
+.home-bar::after{content:"";width:132px;height:5px;border-radius:3px;background:#1c1c1e;}
+
+/* ============ 提交成功·入群二维码弹窗 ============ */
+.modal-mask{position:absolute;inset:0;z-index:3000;background:rgba(9,20,32,.55);display:none;align-items:center;justify-content:center;padding:26px;}
+.modal-mask.show{display:flex;}
+.modal-card{width:100%;max-width:300px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.3);animation:modalIn .28s ease-out;}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:none;}}
+.modal-top{position:relative;padding:18px 20px 12px;background:#fff;}
+.modal-logo{font-size:20px;font-weight:900;font-style:italic;color:var(--navy);letter-spacing:-1px;line-height:1.1;}
+.modal-logo small{display:block;font-size:9px;font-style:normal;font-weight:500;letter-spacing:1px;color:#9aa4b1;margin-top:2px;}
+.modal-close{position:absolute;top:14px;right:14px;width:26px;height:26px;border:none;background:#f2f4f7;border-radius:50%;font-size:16px;color:#8a95a3;line-height:26px;text-align:center;cursor:pointer;}
+.modal-copy{padding:0 20px 16px;background:#fff;font-size:13px;color:#5a6675;line-height:1.75;}
+.modal-copy .ok{display:flex;align-items:center;gap:7px;color:var(--navy);font-size:16px;font-weight:800;margin-bottom:6px;}
+.modal-copy .ok i{width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.modal-qr-area{background:linear-gradient(160deg,var(--navy-dark) 0%,var(--navy) 55%,#20456b 100%);padding:20px 20px 24px;text-align:center;}
+.modal-qr-box{width:172px;height:172px;margin:0 auto;background:#fff;border-radius:12px;padding:10px;}
+.modal-qr-hint{color:rgba(255,255,255,.85);font-size:12px;margin-top:11px;letter-spacing:.5px;}
+
+/* ============ 右侧悬浮分享按钮 + 底部分享面板 ============ */
+.share-fab{position:absolute;right:0;top:68%;z-index:1500;background:rgba(27,58,92,.88);color:#fff;border:none;border-radius:10px 0 0 10px;padding:14px 9px;font-size:13px;line-height:1.25;letter-spacing:2px;writing-mode:vertical-rl;text-orientation:upright;cursor:pointer;box-shadow:-2px 3px 10px rgba(0,0,0,.16);}
+.share-fab:active{background:var(--orange);}
+.share-mask{position:absolute;inset:0;z-index:3100;background:rgba(9,20,32,.5);display:none;align-items:flex-end;}
+.share-mask.show{display:flex;}
+.share-sheet{width:100%;padding:10px 10px 16px;animation:sheetIn .25s ease-out;}
+@keyframes sheetIn{from{transform:translateY(100%);}to{transform:none;}}
+.share-group{background:#fff;border-radius:14px;overflow:hidden;}
+.share-opt{width:100%;padding:17px 0;border:none;background:#fff;font-size:15px;color:var(--navy);text-align:center;}
+.share-opt + .share-opt{border-top:1px solid #eef1f4;}
+.share-opt:active{background:#f4f7f9;}
+.share-cancel{display:block;width:100%;margin-top:10px;padding:16px 0;border:none;background:#fff;border-radius:14px;font-size:15px;color:#7a8694;text-align:center;cursor:pointer;}
+.share-cancel:active{background:#f4f7f9;}
+
+/* ============ 生成图片分享 · 海报预览 ============ */
+.poster-mask{position:absolute;inset:0;z-index:3200;background:rgba(9,20,32,.72);display:none;align-items:center;justify-content:center;padding:14px 18px;}
+.poster-mask.show{display:flex;}
+.poster-wrap{width:100%;max-width:340px;animation:posterIn .28s ease-out;}
+@keyframes posterIn{from{opacity:0;transform:translateY(16px) scale(.96);}to{opacity:1;transform:none;}}
+.poster{width:100%;aspect-ratio:9/16;background:#fff;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.35);display:flex;flex-direction:column;}
+.poster-brand{padding:16px 18px 10px;background:#fff;}
+.poster-brand .pb-logo{font-size:15px;font-weight:900;font-style:italic;color:var(--navy);letter-spacing:-.5px;line-height:1.1;}
+.poster-brand .pb-sub{font-size:9px;color:#9aa4b1;letter-spacing:1px;margin-top:3px;}
+.poster-head{padding:2px 18px 12px;background:#fff;text-align:center;}
+.poster-head h3{font-size:23px;color:var(--navy);font-weight:900;margin:0;line-height:1.3;}
+.poster-head .ph-en{font-size:9px;letter-spacing:2px;color:#9aa4b1;margin-top:6px;text-transform:uppercase;}
+.poster-main{flex:1;background:linear-gradient(155deg,var(--navy-dark) 0%,var(--navy) 42%,#20456b 72%,var(--orange) 160%);position:relative;padding:22px 16px 66px;text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center;}
+.poster-main .pm-0{font-size:92px;font-weight:900;line-height:.95;letter-spacing:-5px;background:linear-gradient(180deg,#fff 30%,#ffd7ad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.poster-main .pm-year{font-size:16px;font-weight:800;letter-spacing:4px;color:var(--orange);margin-top:7px;}
+.poster-main .pm-title{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:1px;}
+.poster-main .pm-desc{font-size:11px;line-height:1.7;opacity:.9;margin-top:16px;}
+.poster-main .pm-tags{margin-top:12px;display:flex;justify-content:center;gap:7px;}
+.poster-main .pm-tags span{font-size:10px;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:4px 11px;}
+.poster-foot{background:var(--navy-dark);color:rgba(255,255,255,.75);font-size:9px;letter-spacing:2px;text-align:center;padding:9px 0 11px;text-transform:uppercase;}
+.poster-qr{position:absolute;left:16px;bottom:16px;width:58px;height:58px;background:#fff;border-radius:5px;padding:4px;z-index:2;}
+.poster-tip{text-align:center;color:rgba(255,255,255,.85);font-size:12px;margin-top:10px;letter-spacing:.5px;}
+.poster-close{display:block;margin:10px auto 0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:18px;padding:7px 26px;font-size:12px;cursor:pointer;}
+/* 发送给微信好友：文字示意面板 */
+.wx-mask{position:absolute;inset:0;z-index:3100;background:rgba(9,20,32,.55);display:none;flex-direction:column;justify-content:flex-end;}
+.wx-mask.show{display:flex;}
+.wx-panel{background:#fff;border-radius:14px 14px 0 0;padding:20px 18px 14px;animation:wxUp .24s ease-out;}
+@keyframes wxUp{from{transform:translateY(100%);}to{transform:none;}}
+.wx-panel h3{margin:0 0 6px;font-size:15px;color:#1b3a5c;font-weight:800;text-align:center;}
+.wx-panel .wx-desc{margin:0 0 16px;font-size:12px;line-height:1.7;color:#7a8694;text-align:center;}
+.wx-friends{display:flex;gap:16px;overflow:hidden;padding:2px 0 6px;}
+.wx-friend{flex:0 0 auto;width:52px;text-align:center;}
+.wx-avatar{width:46px;height:46px;border-radius:8px;background:#e8edf2;color:#9aa7b4;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;}
+.wx-friend span{font-size:11px;color:#8a95a3;white-space:nowrap;}
+.wx-note{background:#f7f9fb;border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.7;color:#7a8694;margin-top:12px;}
+.wx-cancel{width:100%;margin-top:14px;padding:13px 0;border:none;border-top:1px solid #eef1f4;background:#fff;color:#1b3a5c;font-size:15px;cursor:pointer;}
+</style>
+</head>
+<body class="proto-body">
+  <div class="proto-stage">
+    <div class="proto-left">
+      <div class="phone-label">iPhone 视口 · 可滚动</div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sys">
+              <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1B3A5C"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1B3A5C"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#1B3A5C"/><rect x="15" y="0" width="2" height="12" rx="1" fill="#1B3A5C" opacity=".3"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.3a10 10 0 0 1 14 0" stroke="#1B3A5C" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M3.7 7.1a6.4 6.4 0 0 1 8.6 0" stroke="#1B3A5C" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="8" cy="10.2" r="1.4" fill="#1B3A5C"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0" y="1" width="20" height="10" rx="3" stroke="#1B3A5C" stroke-width="1.1" fill="none"/><rect x="2" y="3" width="14" height="6" rx="1.5" fill="#1B3A5C"/><path d="M22.5 4v4" stroke="#1B3A5C" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="capsule"><span>•••</span><span class="sep"></span><span class="dot">◎</span></div>
+          <div class="scroll-area">
+
+
+<!-- ============ 吸顶导航 ============ -->
+
+
+<!-- ============ 屏1 首屏 ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">新东方斯芬克 · 国际艺术高中</div>
+    <h1>2027春季学期<br><span>0.5年国际课程衔接班</span></h1>
+    <div class="from">开放申请 ｜ 从 0.5 到 +∞</div>
+    <p>
+      定向帮助公立高中在读生转轨国际方向<br>
+      完美衔接 <b>Art×Tech 科创班</b> 与 <b>日本艺术升学方向</b><br>
+      提前半年完成语言、方法与作品集的三重过渡
+    </p>
+    <div class="btns">
+      <a href="#apply" class="btn btn-primary">立即预约探校</a>
+      <a href="#tech" class="btn btn-ghost">查看课程方向</a>
+    </div>
+  </div>
+</header>
+<div class="nav-wrap"><button class="nav-prev hidden" type="button" aria-label="向左滑动查看更多"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M12 3 L4 10 L12 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/></svg></button><nav class="nav"><div class="nav-track">
+  <a href="#target">招生对象</a>
+  <a href="#why">为什么0.5年</a>
+  <a href="#tech">科创班</a>
+  <a href="#japan">日本班</a>
+  <a href="#path">升学路径</a>
+  <a href="#teacher">师资</a>
+
+</div></nav><button class="nav-next" type="button" aria-label="向右滑动查看更多"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 3 L12 10 L4 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/></svg></button></div>
+
+
+<!-- ============ 屏2 招生对象 ============ -->
+<section id="target">
+  <h2>招生对象</h2>
+  <p class="sub">2027 SPRING INTAKE</p>
+  <div class="card">
+    <ul class="list">
+      <li>初中三年级在读学生（含初三上学期拟转轨者）</li>
+      <li>以国际艺术升学方向为目标（Art×Tech / 日本艺术名校）</li>
+      <li>希望提前熟悉国际课程与全英文（或日语）授课环境</li>
+      <li>公立体系在读，明确要走艺术国际赛道，希望提前半年完成过渡</li>
+    </ul>
+  </div>
+  <div class="notice">
+    <b>适合这样的家庭：</b>孩子有绘画、设计或数字创作的兴趣与基础，但公立高中的课业节奏无法支撑作品集积累；或已确定走艺术留学，但不愿在高一/高二才仓促准备。
+  </div>
+</section>
+
+<!-- ============ 屏3 为什么0.5年 ============ -->
+<section id="why" style="background:#f7f9fb;">
+  <h2>为什么是"0.5年"</h2>
+  <p class="sub">公立高中 → 国际艺术高中，中间隔着三道坎</p>
+  <div class="gap-wrap">
+    <div class="gap">
+      <h4>① 语言断层</h4>
+      <div class="row"><b>现状</b>：应试英语，听不懂全英文专业课</div>
+      <div class="row"><b>方案</b>：沉浸式语言环境，提前启动雅思/托福（或日语 N5→N3）</div>
+    </div>
+    <div class="gap">
+      <h4>② 方法断层</h4>
+      <div class="row"><b>现状</b>：听讲—刷题—答题</div>
+      <div class="row"><b>方案</b>：项目制探究，培养独立探究、批判性思维与自主管理能力</div>
+    </div>
+    <div class="gap">
+      <h4>③ 作品集断层</h4>
+      <div class="row"><b>现状</b>：无时间、无导师、无课题</div>
+      <div class="row"><b>方案</b>：入学即进入项目制课题，三年沉淀而非高三突击</div>
+    </div>
+    <div class="conclusion">让学生在正式进入高一国际课程学习前，完成平滑且充分的过渡</div>
+  </div>
+</section>
+
+<!-- ============ 屏4 科创班 ============ -->
+<section id="tech">
+  <h2>两大招生方向</h2>
+  <p class="sub">CHOOSE YOUR TRACK</p>
+
+  <div class="direction">
+    <div class="direction-head tech">
+      <span class="tag">方向 A ｜ ART × TECH</span>
+      <h3>科创班 · 未来设计师孵化路径</h3>
+      <p>培养能驾驭技术的未来设计师，冲刺全球顶尖综合类名校</p>
+    </div>
+    <div class="direction-body">
+      <div class="mod">
+        <h5>核心学科</h5>
+        <p>英文、英语文学、语文、数学、实验科学、社会科学</p>
+      </div>
+      <div class="mod">
+        <h5>艺术基础</h5>
+        <p>视觉语言与造型基础、设计思维入门、数字绘画与视觉传达</p>
+      </div>
+      <div class="mod">
+        <h5>科技模块</h5>
+        <p>智能设备与交互 · 生成式艺术（Processing / TouchDesigner）· 生物设计与新材料 · 物理计算入门</p>
+      </div>
+      <div class="mod">
+        <h5>拓展探究</h5>
+        <p>PBL 探究式项目、国际竞赛项目（米兰设计周等）、品格课程（自我认知 / 社区服务 / AI素养）</p>
+      </div>
+      <div class="schools">
+        <span>UCL</span><span>CMU</span><span>拉夫堡</span><span>爱丁堡</span><span>香港理工</span><span>UAL</span>
+      </div>
+      <div class="lab-note">
+        依托 <b>SFK Meta Lab 创新教育实验室</b>——以跨学科为基因、以前沿技术为驱动，打造中国设计教育界的"MIT Media Lab"模型。深度联动斯芬克七大科系教学资源，提供前沿技术理论教学与国际竞赛、顶尖科研项目研发支持。
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 屏5 日本班 ============ -->
+  <div class="direction" id="japan">
+    <div class="direction-head jp">
+      <span class="tag">方向 B ｜ ART × JAPAN</span>
+      <h3>日本班 · 日本艺术名校直通车</h3>
+      <p>适配日本美术大学校内考体系，无需先赴日读语言学校</p>
+    </div>
+    <div class="direction-body">
+      <div class="mod">
+        <h5>语言核心</h5>
+        <p>日语（零基础至 N2 进阶）、英文</p>
+      </div>
+      <div class="mod">
+        <h5>核心学科</h5>
+        <p>数学、社会科学、信息技术</p>
+      </div>
+      <div class="mod">
+        <h5>艺术实技</h5>
+        <p>素描与造型基础、色彩构成、平面构成、速写训练、デッサン 实技对策</p>
+      </div>
+      <div class="mod">
+        <h5>日本专项</h5>
+        <p>美术大学入试对策、志望理由书写作、面试与口试对策、EJU 基础、日本文化与生活适应</p>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <b>语言节点提示：</b>高一推进至 N3，高二冲刺 N2，同步准备 EJU 日语与"小论文"——语言节点提前布局，是日本院校录取的隐形门槛。
+      </div>
+      <div class="schools">
+        <span>多摩美术大学</span><span>武藏野美术大学</span><span>东京艺术大学</span><span>女子美</span><span>京都精华</span><span>东京工艺</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 屏6 升学路径 ============ -->
+<section id="path" style="background:#f7f9fb;">
+  <h2>为每一名学子打通全球升学路径</h2>
+  <p class="sub">MULTIPLE PATHWAYS</p>
+  <div class="path">
+    <div class="path-col">
+      <h4>国际升学</h4>
+      <ul>
+        <li>A Level 课程方向（Pearson Edexcel 官方授权考点）</li>
+        <li>BTEC Level 3 Extended 方向</li>
+        <li>AP 课程方向</li>
+        <li>Art×Tech 方向 · 顶尖综合类名校</li>
+      </ul>
+    </div>
+    <div class="path-col">
+      <h4>国内升学</h4>
+      <ul>
+        <li>普通高考（普高学籍保障）</li>
+        <li>外籍学生高考 / 港澳台联考</li>
+      </ul>
+    </div>
+    <div class="path-col">
+      <h4>艺术 ·  科技</h4>
+      <ul>
+        <li>国际艺术+科技类名校</li>
+        <li>日本艺术名校方向</li>
+        <li>艺术+科技类专业方向</li>
+      </ul>
+    </div>
+    <div class="conclusion">普高学籍 + 双轨制 ｜ 进可攻世界名校，退可守国内高考</div>
+  </div>
+</section>
+
+<!-- ============ 屏7 六大价值 ============ -->
+<section>
+  <h2>0.5年衔接班为学生提供</h2>
+  <p class="sub">SIX CORE VALUES</p>
+  <div class="grid6">
+    <div class="g6"><div class="ico">A</div><p><b>语言前置</b>提前开始雅思、托福（或日语）等语言学习</p></div>
+    <div class="g6"><div class="ico">B</div><p><b>校内直通</b>对接 A Level、AP、BTEC、国际艺术高中、日本方向课程</p></div>
+    <div class="g6"><div class="ico">C</div><p><b>思维培养</b>培养独立探究、批判性思维与自主管理能力，开拓国际视野</p></div>
+    <div class="g6"><div class="ico">D</div><p><b>升学规划</b>专业团队指导下提前规划高中升学与未来职业生涯</p></div>
+    <div class="g6"><div class="ico">E</div><p><b>个性化支持</b>小班制 + 工作室教学 + 课堂评论（Critique）</p></div>
+    <div class="g6"><div class="ico">F</div><p><b>作品集前置</b>入学即进入项目制课题，全流程推进至成品与面试</p></div>
+  </div>
+</section>
+
+<!-- ============ 屏8 师资 ============ -->
+<section id="teacher" style="background:#f7f9fb;">
+  <h2>师资与培养体系</h2>
+  <p class="sub">FACULTY &amp; METHODOLOGY</p>
+  <div class="teacher">
+    <h3>师资说明</h3>
+    <p style="opacity:.85;font-size:14px;margin-bottom:18px;">
+      斯芬克国际艺术高中 0.5 年衔接班师资，由深耕国际教育多年的教师团队与斯芬克一线艺术导师团队共同组成。
+    </p>
+    <div class="t-item">
+      <b>文化课团队</b>
+      <p>依托新东方体系沉淀的国际教育经验与教学成绩，实行严格的数据化学情管理——艺术生不等于"放弃文化课"。</p>
+    </div>
+    <div class="t-item">
+      <b>艺术团队</b>
+      <p>海内外一线艺术教师，均为海外顶尖艺术院校海归背景，提供专业作品集辅导。</p>
+    </div>
+    <div class="t-item">
+      <b>升学团队</b>
+      <p>专业升学指导团队，负责三年升学规划与背景提升路径设计。</p>
+    </div>
+    <div class="craft">
+      培养遵循斯芬克 <b>C.R.A.F.T 创意人才模型</b>——以创意判断力为底座，系统塑造面向 AI 时代的超一流创意人才。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 屏9 出口保障 ============ -->
+<section>
+  <h2>不只是升学，更是职业起点</h2>
+  <p class="sub">FROM OFFER TO CAREER</p>
+  <div class="engine">
+    <div class="eng">
+      <h4>引擎一｜斯芬克创意人才发展学院</h4>
+      <p>原"就业力中心"全面升级，从单点就业指导转向全周期职业生态。已完成 1800+ 具有商业背景的项目，输送 1100+ 学生进入真实产业实习，半数以上对接出海及国际化业务项目。</p>
+    </div>
+    <div class="eng">
+      <h4>引擎二｜真实产业项目制</h4>
+      <p>数百家公司与斯芬克形成产学研合作基地，上千位校友提供行业资源。学生在高中阶段即可接触真实商业课题，把"背景提升"变成"实战经历"。</p>
+    </div>
+  </div>
+  <div class="slogan">
+    <b>选艺术不是退而求其次<br>而是另一条有清晰回报的天赋赛道</b>
+  </div>
+</section>
+
+<!-- ============ 屏10 招生信息与费用 ============ -->
+<section style="background:#f7f9fb;">
+  <h2>两个方向 · 春季入学</h2>
+  <p class="sub">ADMISSION &amp; TUITION</p>
+  <table class="tbl">
+    <tr><th>项目</th><th>科创班 Art×Tech</th><th>日本班 Art×Japan</th></tr>
+    <tr><td>入学时间</td><td>2027春季学期</td><td>2027春季学期</td></tr>
+    <tr><td>招生年级</td><td>初三至高二在读</td><td>初三至高二在读</td></tr>
+    <tr><td>授课语言</td><td>双语 / 全英文</td><td>双语 / 日语</td></tr>
+    <tr><td>班型</td><td>小班制，个性化支持</td><td>小班制，个性化支持</td></tr>
+    <tr><td>学制衔接</td><td>0.5年 → G10-G12</td><td>0.5年 → G10-G12</td></tr>
+    <tr><td>参考学费</td><td>欧美方向 25.8万/年</td><td>日本方向 15.8万起/年</td></tr>
+    <tr><td>住宿</td><td>寄宿可选，约3.2万/年</td><td>寄宿可选，约3.2万/年</td></tr>
+  </table>
+
+  <div class="notice" style="margin-top:20px;">
+    <b>入学要求</b><br>
+    ① 具备一定艺术基础或相关学习经历，通过艺术素养测试<br>
+    ② 通过英语与数学基础测试<br>
+    ③ 提交艺术作品集（日本方向可提交速写 / 角色设定）<br>
+    ④ 提交前一学年完整成绩单，参加综合面试<br>
+    <b>不限户籍</b>，京籍、非京籍、外籍子女均可申请；春秋两季均可插班。
+  </div>
+
+  <div class="scholar">
+    🎓 <b>春季专项奖学金</b><br>
+    参加"AI与未来设计"工作坊并产出优秀概念作品的学生<br>
+    可享学费减免，最高 <b>90,000 元</b>
+  </div>
+</section>
+
+<!-- ============ 屏11 开放日 ============ -->
+<section>
+  <h2>眼见为实：来 Meta Lab 亲手试一次</h2>
+  <p class="sub">CAMPUS OPEN DAY</p>
+  <div class="open-day">
+    <h3>校园开放日 · 三大体验</h3>
+    <div class="od-item">🔬 <b>Meta Lab 体验工作坊</b><br>亲手操作物理计算装置，体验生成式艺术创作</div>
+    <div class="od-item">📚 <b>新东方名师公开课</b><br>旁听一节真实的文化课课堂</div>
+    <div class="od-item">🎨 <b>作品集一对一诊断</b><br>艺术导师现场点评学生作品</div>
+    <a href="#apply" class="btn btn-primary" style="margin-top:16px;display:inline-block;">预约校园开放日</a>
+  </div>
+</section>
+
+<!-- ============ 屏12 报名表单 ============ -->
+<section id="apply" style="background:#f7f9fb;">
+  <h2>详情咨询学校招生办公室</h2>
+  <p class="sub">APPLY NOW</p>
+  <form class="form-wrap" onsubmit="return handleSubmit(event)">
+    <div class="field">
+      <label>学生姓名 <i>*</i></label>
+      <input type="text" name="name" placeholder="请输入学生姓名" required>
+    </div>
+    <div class="field">
+      <label>联系电话 <i>*</i></label>
+      <input type="tel" name="phone" placeholder="请输入家长手机号" pattern="1[3-9]\d{9}" required>
+    </div>
+    <div class="field">
+      <label>当前就读年级 <i>*</i></label>
+      <select name="grade" required>
+        <option value="">请选择</option>
+        <option>初三</option>
+        <option>高一</option>
+        <option>高二</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>当前就读学校</label>
+      <input type="text" name="school" placeholder="选填">
+    </div>
+    <div class="field">
+      <label>意向方向 <i>*</i></label>
+      <div class="radio-group">
+        <label><input type="radio" name="track" value="科创班" required><span>科创班 Art×Tech</span></label>
+        <label><input type="radio" name="track" value="日本班"><span>日本班</span></label>
+        <label><input type="radio" name="track" value="暂未确定"><span>暂未确定</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>是否参加校园开放日</label>
+      <div class="radio-group">
+        <label><input type="radio" name="openday" value="是" checked><span>是</span></label>
+        <label><input type="radio" name="openday" value="否"><span>否</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>留言备注</label>
+      <textarea name="msg" rows="3" placeholder="想了解的问题（选填）"></textarea>
+    </div>
+    <button type="submit" class="submit">提交，招生老师将在 24 小时内联系您</button>
+    <p class="privacy">提交即表示同意斯芬克国际艺术高中通过电话或微信与您联系，您的信息将被严格保密。</p>
+  </form>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="f-line">📍 北京市昌平区马池口镇满白路101号</div>
+  <div class="f-line">📞 招生办公室热线：<a href="tel:15850580396" style="color:inherit;text-decoration:underline;">15850580396</a></div>
+  <div class="f-line">🎖 Pearson Edexcel 官方授权 A-Level / BTEC 双考点</div>
+  <div class="f-copy">页面信息及服务由新东方斯芬克国际艺术高中提供</div>
+</footer>
+
+<!-- ============ 底部固定条 ============ -->
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  var f=e.target;
+  var name=f.name.value.trim(), phone=f.phone.value.trim();
+  if(!name){alert('请填写学生姓名');return false;}
+  if(!/^1[3-9]\d{9}$/.test(phone)){alert('请填写正确的11位手机号');return false;}
+  var track=f.track.value||'暂未确定';
+  window.__showSuccessModal();
+  f.reset();
+  return false;
+}
+
+</script>
+
+          </div>
+<div class="fixed-bar">
+  <div class="txt"><b>0.5年国际课程衔接班</b>2027春季学期 · 开放申请</div>
+  <a href="#apply">立即报名</a>
+</div>
+          <div class="home-bar"></div>
+
+          <button class="share-fab" id="shareFab" type="button">分享</button>
+
+          <div class="share-mask" id="shareMask">
+            <div class="share-sheet">
+              <div class="share-group">
+                <button class="share-opt" id="toWechat" type="button">发送给微信好友</button>
+                <button class="share-opt" id="genPoster" type="button">生成图片分享</button>
+              </div>
+              <button class="share-cancel" type="button">取消</button>
+            </div>
+          </div>
+
+          <div class="poster-mask" id="posterMask">
+            <div class="poster-wrap">
+              <div class="poster">
+                <div class="poster-brand">
+                  <div class="pb-logo">SFK 斯芬克</div>
+                  <div class="pb-sub">新东方斯芬克 · 国际艺术高中</div>
+                </div>
+                <div class="poster-head">
+                  <h3>2027 春季学期<br>国际课程衔接班</h3>
+                  <div class="ph-en">From 0.5 to infinity</div>
+                </div>
+                <div class="poster-main">
+                  <div class="pm-0">0.5</div>
+                  <div class="pm-year">年 · 衔接班</div>
+                  <div class="pm-title">科创班 × 日本班 双方向招生</div>
+                  <div class="pm-desc">提前半年完成语言、方法与作品集的三重过渡<br>开放申请中 · 预约校园开放日</div>
+                  <div class="pm-tags"><span>Art×Tech</span><span>日本艺术升学</span></div>
+                  <div class="poster-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#ffffff"/><g fill="#1B3A5C"><rect x="0" y="0" width="8" height="8"/><rect x="8" y="0" width="8" height="8"/><rect x="16" y="0" width="8" height="8"/><rect x="24" y="0" width="8" height="8"/><rect x="32" y="0" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="48" y="0" width="8" height="8"/><rect x="64" y="0" width="8" height="8"/><rect x="80" y="0" width="8" height="8"/><rect x="96" y="0" width="8" height="8"/><rect x="120" y="0" width="8" height="8"/><rect x="128" y="0" width="8" height="8"/><rect x="144" y="0" width="8" height="8"/><rect x="152" y="0" width="8" height="8"/><rect x="160" y="0" width="8" height="8"/><rect x="168" y="0" width="8" height="8"/><rect x="176" y="0" width="8" height="8"/><rect x="184" y="0" width="8" height="8"/><rect x="192" y="0" width="8" height="8"/><rect x="0" y="8" width="8" height="8"/><rect x="48" y="8" width="8" height="8"/><rect x="64" y="8" width="8" height="8"/><rect x="88" y="8" width="8" height="8"/><rect x="104" y="8" width="8" height="8"/><rect x="120" y="8" width="8" height="8"/><rect x="128" y="8" width="8" height="8"/><rect x="144" y="8" width="8" height="8"/><rect x="192" y="8" width="8" height="8"/><rect x="0" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/><rect x="24" y="16" width="8" height="8"/><rect x="32" y="16" width="8" height="8"/><rect x="48" y="16" width="8" height="8"/><rect x="88" y="16" width="8" height="8"/><rect x="96" y="16" width="8" height="8"/><rect x="120" y="16" width="8" height="8"/><rect x="144" y="16" width="8" height="8"/><rect x="160" y="16" width="8" height="8"/><rect x="168" y="16" width="8" height="8"/><rect x="176" y="16" width="8" height="8"/><rect x="192" y="16" width="8" height="8"/><rect x="0" y="24" width="8" height="8"/><rect x="16" y="24" width="8" height="8"/><rect x="24" y="24" width="8" height="8"/><rect x="32" y="24" width="8" height="8"/><rect x="48" y="24" width="8" height="8"/><rect x="72" y="24" width="8" height="8"/><rect x="88" y="24" width="8" height="8"/><rect x="96" y="24" width="8" height="8"/><rect x="104" y="24" width="8" height="8"/><rect x="120" y="24" width="8" height="8"/><rect x="144" y="24" width="8" height="8"/><rect x="160" y="24" width="8" height="8"/><rect x="168" y="24" width="8" height="8"/><rect x="176" y="24" width="8" height="8"/><rect x="192" y="24" width="8" height="8"/><rect x="0" y="32" width="8" height="8"/><rect x="16" y="32" width="8" height="8"/><rect x="24" y="32" width="8" height="8"/><rect x="32" y="32" width="8" height="8"/><rect x="48" y="32" width="8" height="8"/><rect x="80" y="32" width="8" height="8"/><rect x="120" y="32" width="8" height="8"/><rect x="144" y="32" width="8" height="8"/><rect x="160" y="32" width="8" height="8"/><rect x="168" y="32" width="8" height="8"/><rect x="176" y="32" width="8" height="8"/><rect x="192" y="32" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="48" y="40" width="8" height="8"/><rect x="64" y="40" width="8" height="8"/><rect x="72" y="40" width="8" height="8"/><rect x="80" y="40" width="8" height="8"/><rect x="96" y="40" width="8" height="8"/><rect x="104" y="40" width="8" height="8"/><rect x="120" y="40" width="8" height="8"/><rect x="128" y="40" width="8" height="8"/><rect x="144" y="40" width="8" height="8"/><rect x="192" y="40" width="8" height="8"/><rect x="0" y="48" width="8" height="8"/><rect x="8" y="48" width="8" height="8"/><rect x="16" y="48" width="8" height="8"/><rect x="24" y="48" width="8" height="8"/><rect x="32" y="48" width="8" height="8"/><rect x="40" y="48" width="8" height="8"/><rect x="48" y="48" width="8" height="8"/><rect x="64" y="48" width="8" height="8"/><rect x="80" y="48" width="8" height="8"/><rect x="88" y="48" width="8" height="8"/><rect x="112" y="48" width="8" height="8"/><rect x="128" y="48" width="8" height="8"/><rect x="144" y="48" width="8" height="8"/><rect x="152" y="48" width="8" height="8"/><rect x="160" y="48" width="8" height="8"/><rect x="168" y="48" width="8" height="8"/><rect x="176" y="48" width="8" height="8"/><rect x="184" y="48" width="8" height="8"/><rect x="192" y="48" width="8" height="8"/><rect x="72" y="56" width="8" height="8"/><rect x="104" y="56" width="8" height="8"/><rect x="112" y="56" width="8" height="8"/><rect x="128" y="56" width="8" height="8"/><rect x="0" y="64" width="8" height="8"/><rect x="8" y="64" width="8" height="8"/><rect x="24" y="64" width="8" height="8"/><rect x="32" y="64" width="8" height="8"/><rect x="40" y="64" width="8" height="8"/><rect x="72" y="64" width="8" height="8"/><rect x="88" y="64" width="8" height="8"/><rect x="96" y="64" width="8" height="8"/><rect x="104" y="64" width="8" height="8"/><rect x="112" y="64" width="8" height="8"/><rect x="120" y="64" width="8" height="8"/><rect x="176" y="64" width="8" height="8"/><rect x="0" y="72" width="8" height="8"/><rect x="48" y="72" width="8" height="8"/><rect x="56" y="72" width="8" height="8"/><rect x="72" y="72" width="8" height="8"/><rect x="96" y="72" width="8" height="8"/><rect x="112" y="72" width="8" height="8"/><rect x="120" y="72" width="8" height="8"/><rect x="144" y="72" width="8" height="8"/><rect x="160" y="72" width="8" height="8"/><rect x="168" y="72" width="8" height="8"/><rect x="184" y="72" width="8" height="8"/><rect x="192" y="72" width="8" height="8"/><rect x="24" y="80" width="8" height="8"/><rect x="48" y="80" width="8" height="8"/><rect x="56" y="80" width="8" height="8"/><rect x="64" y="80" width="8" height="8"/><rect x="96" y="80" width="8" height="8"/><rect x="120" y="80" width="8" height="8"/><rect x="128" y="80" width="8" height="8"/><rect x="136" y="80" width="8" height="8"/><rect x="160" y="80" width="8" height="8"/><rect x="184" y="80" width="8" height="8"/><rect x="8" y="88" width="8" height="8"/><rect x="24" y="88" width="8" height="8"/><rect x="40" y="88" width="8" height="8"/><rect x="56" y="88" width="8" height="8"/><rect x="80" y="88" width="8" height="8"/><rect x="88" y="88" width="8" height="8"/><rect x="96" y="88" width="8" height="8"/><rect x="104" y="88" width="8" height="8"/><rect x="120" y="88" width="8" height="8"/><rect x="128" y="88" width="8" height="8"/><rect x="136" y="88" width="8" height="8"/><rect x="160" y="88" width="8" height="8"/><rect x="168" y="88" width="8" height="8"/><rect x="184" y="88" width="8" height="8"/><rect x="192" y="88" width="8" height="8"/><rect x="16" y="96" width="8" height="8"/><rect x="24" y="96" width="8" height="8"/><rect x="32" y="96" width="8" height="8"/><rect x="40" y="96" width="8" height="8"/><rect x="48" y="96" width="8" height="8"/><rect x="56" y="96" width="8" height="8"/><rect x="64" y="96" width="8" height="8"/><rect x="80" y="96" width="8" height="8"/><rect x="88" y="96" width="8" height="8"/><rect x="112" y="96" width="8" height="8"/><rect x="128" y="96" width="8" height="8"/><rect x="136" y="96" width="8" height="8"/><rect x="152" y="96" width="8" height="8"/><rect x="160" y="96" width="8" height="8"/><rect x="168" y="96" width="8" height="8"/><rect x="176" y="96" width="8" height="8"/><rect x="192" y="96" width="8" height="8"/><rect x="0" y="104" width="8" height="8"/><rect x="8" y="104" width="8" height="8"/><rect x="16" y="104" width="8" height="8"/><rect x="32" y="104" width="8" height="8"/><rect x="56" y="104" width="8" height="8"/><rect x="80" y="104" width="8" height="8"/><rect x="120" y="104" width="8" height="8"/><rect x="128" y="104" width="8" height="8"/><rect x="136" y="104" width="8" height="8"/><rect x="144" y="104" width="8" height="8"/><rect x="160" y="104" width="8" height="8"/><rect x="176" y="104" width="8" height="8"/><rect x="16" y="112" width="8" height="8"/><rect x="40" y="112" width="8" height="8"/><rect x="48" y="112" width="8" height="8"/><rect x="88" y="112" width="8" height="8"/><rect x="96" y="112" width="8" height="8"/><rect x="104" y="112" width="8" height="8"/><rect x="112" y="112" width="8" height="8"/><rect x="120" y="112" width="8" height="8"/><rect x="128" y="112" width="8" height="8"/><rect x="136" y="112" width="8" height="8"/><rect x="160" y="112" width="8" height="8"/><rect x="168" y="112" width="8" height="8"/><rect x="176" y="112" width="8" height="8"/><rect x="192" y="112" width="8" height="8"/><rect x="32" y="120" width="8" height="8"/><rect x="64" y="120" width="8" height="8"/><rect x="72" y="120" width="8" height="8"/><rect x="88" y="120" width="8" height="8"/><rect x="112" y="120" width="8" height="8"/><rect x="120" y="120" width="8" height="8"/><rect x="168" y="120" width="8" height="8"/><rect x="176" y="120" width="8" height="8"/><rect x="192" y="120" width="8" height="8"/><rect x="8" y="128" width="8" height="8"/><rect x="24" y="128" width="8" height="8"/><rect x="56" y="128" width="8" height="8"/><rect x="64" y="128" width="8" height="8"/><rect x="80" y="128" width="8" height="8"/><rect x="88" y="128" width="8" height="8"/><rect x="112" y="128" width="8" height="8"/><rect x="144" y="128" width="8" height="8"/><rect x="168" y="128" width="8" height="8"/><rect x="64" y="136" width="8" height="8"/><rect x="72" y="136" width="8" height="8"/><rect x="96" y="136" width="8" height="8"/><rect x="104" y="136" width="8" height="8"/><rect x="120" y="136" width="8" height="8"/><rect x="160" y="136" width="8" height="8"/><rect x="168" y="136" width="8" height="8"/><rect x="192" y="136" width="8" height="8"/><rect x="0" y="144" width="8" height="8"/><rect x="8" y="144" width="8" height="8"/><rect x="16" y="144" width="8" height="8"/><rect x="24" y="144" width="8" height="8"/><rect x="32" y="144" width="8" height="8"/><rect x="40" y="144" width="8" height="8"/><rect x="48" y="144" width="8" height="8"/><rect x="64" y="144" width="8" height="8"/><rect x="72" y="144" width="8" height="8"/><rect x="88" y="144" width="8" height="8"/><rect x="96" y="144" width="8" height="8"/><rect x="144" y="144" width="8" height="8"/><rect x="192" y="144" width="8" height="8"/><rect x="0" y="152" width="8" height="8"/><rect x="48" y="152" width="8" height="8"/><rect x="64" y="152" width="8" height="8"/><rect x="72" y="152" width="8" height="8"/><rect x="88" y="152" width="8" height="8"/><rect x="96" y="152" width="8" height="8"/><rect x="104" y="152" width="8" height="8"/><rect x="128" y="152" width="8" height="8"/><rect x="152" y="152" width="8" height="8"/><rect x="160" y="152" width="8" height="8"/><rect x="168" y="152" width="8" height="8"/><rect x="176" y="152" width="8" height="8"/><rect x="0" y="160" width="8" height="8"/><rect x="16" y="160" width="8" height="8"/><rect x="24" y="160" width="8" height="8"/><rect x="32" y="160" width="8" height="8"/><rect x="48" y="160" width="8" height="8"/><rect x="80" y="160" width="8" height="8"/><rect x="88" y="160" width="8" height="8"/><rect x="104" y="160" width="8" height="8"/><rect x="136" y="160" width="8" height="8"/><rect x="144" y="160" width="8" height="8"/><rect x="152" y="160" width="8" height="8"/><rect x="160" y="160" width="8" height="8"/><rect x="168" y="160" width="8" height="8"/><rect x="176" y="160" width="8" height="8"/><rect x="184" y="160" width="8" height="8"/><rect x="192" y="160" width="8" height="8"/><rect x="0" y="168" width="8" height="8"/><rect x="16" y="168" width="8" height="8"/><rect x="24" y="168" width="8" height="8"/><rect x="32" y="168" width="8" height="8"/><rect x="48" y="168" width="8" height="8"/><rect x="104" y="168" width="8" height="8"/><rect x="144" y="168" width="8" height="8"/><rect x="160" y="168" width="8" height="8"/><rect x="0" y="176" width="8" height="8"/><rect x="16" y="176" width="8" height="8"/><rect x="24" y="176" width="8" height="8"/><rect x="32" y="176" width="8" height="8"/><rect x="48" y="176" width="8" height="8"/><rect x="64" y="176" width="8" height="8"/><rect x="72" y="176" width="8" height="8"/><rect x="96" y="176" width="8" height="8"/><rect x="120" y="176" width="8" height="8"/><rect x="136" y="176" width="8" height="8"/><rect x="160" y="176" width="8" height="8"/><rect x="176" y="176" width="8" height="8"/><rect x="0" y="184" width="8" height="8"/><rect x="48" y="184" width="8" height="8"/><rect x="64" y="184" width="8" height="8"/><rect x="80" y="184" width="8" height="8"/><rect x="88" y="184" width="8" height="8"/><rect x="96" y="184" width="8" height="8"/><rect x="120" y="184" width="8" height="8"/><rect x="136" y="184" width="8" height="8"/><rect x="144" y="184" width="8" height="8"/><rect x="152" y="184" width="8" height="8"/><rect x="168" y="184" width="8" height="8"/><rect x="184" y="184" width="8" height="8"/><rect x="0" y="192" width="8" height="8"/><rect x="8" y="192" width="8" height="8"/><rect x="16" y="192" width="8" height="8"/><rect x="24" y="192" width="8" height="8"/><rect x="32" y="192" width="8" height="8"/><rect x="40" y="192" width="8" height="8"/><rect x="48" y="192" width="8" height="8"/><rect x="64" y="192" width="8" height="8"/><rect x="80" y="192" width="8" height="8"/><rect x="112" y="192" width="8" height="8"/><rect x="128" y="192" width="8" height="8"/><rect x="136" y="192" width="8" height="8"/><rect x="152" y="192" width="8" height="8"/><rect x="168" y="192" width="8" height="8"/></g><rect x="62" y="62" width="76" height="76" rx="14" fill="#ffffff"/><text x="100" y="111" text-anchor="middle" font-size="30" font-weight="800" fill="#F47B20" font-family="PingFang SC, Microsoft YaHei, sans-serif">群</text></svg></div>
+                </div>
+                <div class="poster-foot">Creative Pathway · 招生热线 15850580396</div>
+              </div>
+              <div class="poster-tip">海报预览 · 长按图片保存后分享</div>
+              <button class="poster-close" type="button">关闭</button>
+            </div>
+          </div>
+
+          <div class="wx-mask" id="wxMask">
+            <div class="wx-panel">
+              <h3>发送给朋友</h3>
+              <p class="wx-desc">选择一位微信好友或群聊，将此页面转发给他</p>
+              <div class="wx-friends">
+                <div class="wx-friend"><div class="wx-avatar">李</div><span>李同学</span></div>
+                <div class="wx-friend"><div class="wx-avatar">王</div><span>王妈妈</span></div>
+                <div class="wx-friend"><div class="wx-avatar">张</div><span>张老师</span></div>
+                <div class="wx-friend"><div class="wx-avatar">+</div><span>更多</span></div>
+              </div>
+              <div class="wx-note">示意：真实环境中此处会唤起微信好友选择列表，选中后即可转发本招生页面。原型仅展示交互样式与流程。</div>
+              <button class="wx-cancel" type="button">取消</button>
+            </div>
+          </div>
+
+          <div class="modal-mask" id="successModal">
+            <div class="modal-card">
+              <div class="modal-top">
+                <div class="modal-logo">SFK<small>新东方斯芬克</small></div>
+                <button class="modal-close" type="button" aria-label="关闭">×</button>
+              </div>
+              <div class="modal-copy">
+                <div class="ok"><i>✓</i>提交成功</div>
+                信息已收到，招生老师将在 24 小时内与您联系。同时欢迎加入2027春季招生交流群，第一时间获取开放日与课程动态。
+              </div>
+              <div class="modal-qr-area">
+                <div class="modal-qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#ffffff"/><g fill="#1B3A5C"><rect x="0" y="0" width="8" height="8"/><rect x="8" y="0" width="8" height="8"/><rect x="16" y="0" width="8" height="8"/><rect x="24" y="0" width="8" height="8"/><rect x="32" y="0" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="48" y="0" width="8" height="8"/><rect x="64" y="0" width="8" height="8"/><rect x="80" y="0" width="8" height="8"/><rect x="96" y="0" width="8" height="8"/><rect x="120" y="0" width="8" height="8"/><rect x="128" y="0" width="8" height="8"/><rect x="144" y="0" width="8" height="8"/><rect x="152" y="0" width="8" height="8"/><rect x="160" y="0" width="8" height="8"/><rect x="168" y="0" width="8" height="8"/><rect x="176" y="0" width="8" height="8"/><rect x="184" y="0" width="8" height="8"/><rect x="192" y="0" width="8" height="8"/><rect x="0" y="8" width="8" height="8"/><rect x="48" y="8" width="8" height="8"/><rect x="64" y="8" width="8" height="8"/><rect x="88" y="8" width="8" height="8"/><rect x="104" y="8" width="8" height="8"/><rect x="120" y="8" width="8" height="8"/><rect x="128" y="8" width="8" height="8"/><rect x="144" y="8" width="8" height="8"/><rect x="192" y="8" width="8" height="8"/><rect x="0" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/><rect x="24" y="16" width="8" height="8"/><rect x="32" y="16" width="8" height="8"/><rect x="48" y="16" width="8" height="8"/><rect x="88" y="16" width="8" height="8"/><rect x="96" y="16" width="8" height="8"/><rect x="120" y="16" width="8" height="8"/><rect x="144" y="16" width="8" height="8"/><rect x="160" y="16" width="8" height="8"/><rect x="168" y="16" width="8" height="8"/><rect x="176" y="16" width="8" height="8"/><rect x="192" y="16" width="8" height="8"/><rect x="0" y="24" width="8" height="8"/><rect x="16" y="24" width="8" height="8"/><rect x="24" y="24" width="8" height="8"/><rect x="32" y="24" width="8" height="8"/><rect x="48" y="24" width="8" height="8"/><rect x="72" y="24" width="8" height="8"/><rect x="88" y="24" width="8" height="8"/><rect x="96" y="24" width="8" height="8"/><rect x="104" y="24" width="8" height="8"/><rect x="120" y="24" width="8" height="8"/><rect x="144" y="24" width="8" height="8"/><rect x="160" y="24" width="8" height="8"/><rect x="168" y="24" width="8" height="8"/><rect x="176" y="24" width="8" height="8"/><rect x="192" y="24" width="8" height="8"/><rect x="0" y="32" width="8" height="8"/><rect x="16" y="32" width="8" height="8"/><rect x="24" y="32" width="8" height="8"/><rect x="32" y="32" width="8" height="8"/><rect x="48" y="32" width="8" height="8"/><rect x="80" y="32" width="8" height="8"/><rect x="120" y="32" width="8" height="8"/><rect x="144" y="32" width="8" height="8"/><rect x="160" y="32" width="8" height="8"/><rect x="168" y="32" width="8" height="8"/><rect x="176" y="32" width="8" height="8"/><rect x="192" y="32" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="48" y="40" width="8" height="8"/><rect x="64" y="40" width="8" height="8"/><rect x="72" y="40" width="8" height="8"/><rect x="80" y="40" width="8" height="8"/><rect x="96" y="40" width="8" height="8"/><rect x="104" y="40" width="8" height="8"/><rect x="120" y="40" width="8" height="8"/><rect x="128" y="40" width="8" height="8"/><rect x="144" y="40" width="8" height="8"/><rect x="192" y="40" width="8" height="8"/><rect x="0" y="48" width="8" height="8"/><rect x="8" y="48" width="8" height="8"/><rect x="16" y="48" width="8" height="8"/><rect x="24" y="48" width="8" height="8"/><rect x="32" y="48" width="8" height="8"/><rect x="40" y="48" width="8" height="8"/><rect x="48" y="48" width="8" height="8"/><rect x="64" y="48" width="8" height="8"/><rect x="80" y="48" width="8" height="8"/><rect x="88" y="48" width="8" height="8"/><rect x="112" y="48" width="8" height="8"/><rect x="128" y="48" width="8" height="8"/><rect x="144" y="48" width="8" height="8"/><rect x="152" y="48" width="8" height="8"/><rect x="160" y="48" width="8" height="8"/><rect x="168" y="48" width="8" height="8"/><rect x="176" y="48" width="8" height="8"/><rect x="184" y="48" width="8" height="8"/><rect x="192" y="48" width="8" height="8"/><rect x="72" y="56" width="8" height="8"/><rect x="104" y="56" width="8" height="8"/><rect x="112" y="56" width="8" height="8"/><rect x="128" y="56" width="8" height="8"/><rect x="0" y="64" width="8" height="8"/><rect x="8" y="64" width="8" height="8"/><rect x="24" y="64" width="8" height="8"/><rect x="32" y="64" width="8" height="8"/><rect x="40" y="64" width="8" height="8"/><rect x="72" y="64" width="8" height="8"/><rect x="88" y="64" width="8" height="8"/><rect x="96" y="64" width="8" height="8"/><rect x="104" y="64" width="8" height="8"/><rect x="112" y="64" width="8" height="8"/><rect x="120" y="64" width="8" height="8"/><rect x="176" y="64" width="8" height="8"/><rect x="0" y="72" width="8" height="8"/><rect x="48" y="72" width="8" height="8"/><rect x="56" y="72" width="8" height="8"/><rect x="72" y="72" width="8" height="8"/><rect x="96" y="72" width="8" height="8"/><rect x="112" y="72" width="8" height="8"/><rect x="120" y="72" width="8" height="8"/><rect x="144" y="72" width="8" height="8"/><rect x="160" y="72" width="8" height="8"/><rect x="168" y="72" width="8" height="8"/><rect x="184" y="72" width="8" height="8"/><rect x="192" y="72" width="8" height="8"/><rect x="24" y="80" width="8" height="8"/><rect x="48" y="80" width="8" height="8"/><rect x="56" y="80" width="8" height="8"/><rect x="64" y="80" width="8" height="8"/><rect x="96" y="80" width="8" height="8"/><rect x="120" y="80" width="8" height="8"/><rect x="128" y="80" width="8" height="8"/><rect x="136" y="80" width="8" height="8"/><rect x="160" y="80" width="8" height="8"/><rect x="184" y="80" width="8" height="8"/><rect x="8" y="88" width="8" height="8"/><rect x="24" y="88" width="8" height="8"/><rect x="40" y="88" width="8" height="8"/><rect x="56" y="88" width="8" height="8"/><rect x="80" y="88" width="8" height="8"/><rect x="88" y="88" width="8" height="8"/><rect x="96" y="88" width="8" height="8"/><rect x="104" y="88" width="8" height="8"/><rect x="120" y="88" width="8" height="8"/><rect x="128" y="88" width="8" height="8"/><rect x="136" y="88" width="8" height="8"/><rect x="160" y="88" width="8" height="8"/><rect x="168" y="88" width="8" height="8"/><rect x="184" y="88" width="8" height="8"/><rect x="192" y="88" width="8" height="8"/><rect x="16" y="96" width="8" height="8"/><rect x="24" y="96" width="8" height="8"/><rect x="32" y="96" width="8" height="8"/><rect x="40" y="96" width="8" height="8"/><rect x="48" y="96" width="8" height="8"/><rect x="56" y="96" width="8" height="8"/><rect x="64" y="96" width="8" height="8"/><rect x="80" y="96" width="8" height="8"/><rect x="88" y="96" width="8" height="8"/><rect x="112" y="96" width="8" height="8"/><rect x="128" y="96" width="8" height="8"/><rect x="136" y="96" width="8" height="8"/><rect x="152" y="96" width="8" height="8"/><rect x="160" y="96" width="8" height="8"/><rect x="168" y="96" width="8" height="8"/><rect x="176" y="96" width="8" height="8"/><rect x="192" y="96" width="8" height="8"/><rect x="0" y="104" width="8" height="8"/><rect x="8" y="104" width="8" height="8"/><rect x="16" y="104" width="8" height="8"/><rect x="32" y="104" width="8" height="8"/><rect x="56" y="104" width="8" height="8"/><rect x="80" y="104" width="8" height="8"/><rect x="120" y="104" width="8" height="8"/><rect x="128" y="104" width="8" height="8"/><rect x="136" y="104" width="8" height="8"/><rect x="144" y="104" width="8" height="8"/><rect x="160" y="104" width="8" height="8"/><rect x="176" y="104" width="8" height="8"/><rect x="16" y="112" width="8" height="8"/><rect x="40" y="112" width="8" height="8"/><rect x="48" y="112" width="8" height="8"/><rect x="88" y="112" width="8" height="8"/><rect x="96" y="112" width="8" height="8"/><rect x="104" y="112" width="8" height="8"/><rect x="112" y="112" width="8" height="8"/><rect x="120" y="112" width="8" height="8"/><rect x="128" y="112" width="8" height="8"/><rect x="136" y="112" width="8" height="8"/><rect x="160" y="112" width="8" height="8"/><rect x="168" y="112" width="8" height="8"/><rect x="176" y="112" width="8" height="8"/><rect x="192" y="112" width="8" height="8"/><rect x="32" y="120" width="8" height="8"/><rect x="64" y="120" width="8" height="8"/><rect x="72" y="120" width="8" height="8"/><rect x="88" y="120" width="8" height="8"/><rect x="112" y="120" width="8" height="8"/><rect x="120" y="120" width="8" height="8"/><rect x="168" y="120" width="8" height="8"/><rect x="176" y="120" width="8" height="8"/><rect x="192" y="120" width="8" height="8"/><rect x="8" y="128" width="8" height="8"/><rect x="24" y="128" width="8" height="8"/><rect x="56" y="128" width="8" height="8"/><rect x="64" y="128" width="8" height="8"/><rect x="80" y="128" width="8" height="8"/><rect x="88" y="128" width="8" height="8"/><rect x="112" y="128" width="8" height="8"/><rect x="144" y="128" width="8" height="8"/><rect x="168" y="128" width="8" height="8"/><rect x="64" y="136" width="8" height="8"/><rect x="72" y="136" width="8" height="8"/><rect x="96" y="136" width="8" height="8"/><rect x="104" y="136" width="8" height="8"/><rect x="120" y="136" width="8" height="8"/><rect x="160" y="136" width="8" height="8"/><rect x="168" y="136" width="8" height="8"/><rect x="192" y="136" width="8" height="8"/><rect x="0" y="144" width="8" height="8"/><rect x="8" y="144" width="8" height="8"/><rect x="16" y="144" width="8" height="8"/><rect x="24" y="144" width="8" height="8"/><rect x="32" y="144" width="8" height="8"/><rect x="40" y="144" width="8" height="8"/><rect x="48" y="144" width="8" height="8"/><rect x="64" y="144" width="8" height="8"/><rect x="72" y="144" width="8" height="8"/><rect x="88" y="144" width="8" height="8"/><rect x="96" y="144" width="8" height="8"/><rect x="144" y="144" width="8" height="8"/><rect x="192" y="144" width="8" height="8"/><rect x="0" y="152" width="8" height="8"/><rect x="48" y="152" width="8" height="8"/><rect x="64" y="152" width="8" height="8"/><rect x="72" y="152" width="8" height="8"/><rect x="88" y="152" width="8" height="8"/><rect x="96" y="152" width="8" height="8"/><rect x="104" y="152" width="8" height="8"/><rect x="128" y="152" width="8" height="8"/><rect x="152" y="152" width="8" height="8"/><rect x="160" y="152" width="8" height="8"/><rect x="168" y="152" width="8" height="8"/><rect x="176" y="152" width="8" height="8"/><rect x="0" y="160" width="8" height="8"/><rect x="16" y="160" width="8" height="8"/><rect x="24" y="160" width="8" height="8"/><rect x="32" y="160" width="8" height="8"/><rect x="48" y="160" width="8" height="8"/><rect x="80" y="160" width="8" height="8"/><rect x="88" y="160" width="8" height="8"/><rect x="104" y="160" width="8" height="8"/><rect x="136" y="160" width="8" height="8"/><rect x="144" y="160" width="8" height="8"/><rect x="152" y="160" width="8" height="8"/><rect x="160" y="160" width="8" height="8"/><rect x="168" y="160" width="8" height="8"/><rect x="176" y="160" width="8" height="8"/><rect x="184" y="160" width="8" height="8"/><rect x="192" y="160" width="8" height="8"/><rect x="0" y="168" width="8" height="8"/><rect x="16" y="168" width="8" height="8"/><rect x="24" y="168" width="8" height="8"/><rect x="32" y="168" width="8" height="8"/><rect x="48" y="168" width="8" height="8"/><rect x="104" y="168" width="8" height="8"/><rect x="144" y="168" width="8" height="8"/><rect x="160" y="168" width="8" height="8"/><rect x="0" y="176" width="8" height="8"/><rect x="16" y="176" width="8" height="8"/><rect x="24" y="176" width="8" height="8"/><rect x="32" y="176" width="8" height="8"/><rect x="48" y="176" width="8" height="8"/><rect x="64" y="176" width="8" height="8"/><rect x="72" y="176" width="8" height="8"/><rect x="96" y="176" width="8" height="8"/><rect x="120" y="176" width="8" height="8"/><rect x="136" y="176" width="8" height="8"/><rect x="160" y="176" width="8" height="8"/><rect x="176" y="176" width="8" height="8"/><rect x="0" y="184" width="8" height="8"/><rect x="48" y="184" width="8" height="8"/><rect x="64" y="184" width="8" height="8"/><rect x="80" y="184" width="8" height="8"/><rect x="88" y="184" width="8" height="8"/><rect x="96" y="184" width="8" height="8"/><rect x="120" y="184" width="8" height="8"/><rect x="136" y="184" width="8" height="8"/><rect x="144" y="184" width="8" height="8"/><rect x="152" y="184" width="8" height="8"/><rect x="168" y="184" width="8" height="8"/><rect x="184" y="184" width="8" height="8"/><rect x="0" y="192" width="8" height="8"/><rect x="8" y="192" width="8" height="8"/><rect x="16" y="192" width="8" height="8"/><rect x="24" y="192" width="8" height="8"/><rect x="32" y="192" width="8" height="8"/><rect x="40" y="192" width="8" height="8"/><rect x="48" y="192" width="8" height="8"/><rect x="64" y="192" width="8" height="8"/><rect x="80" y="192" width="8" height="8"/><rect x="112" y="192" width="8" height="8"/><rect x="128" y="192" width="8" height="8"/><rect x="136" y="192" width="8" height="8"/><rect x="152" y="192" width="8" height="8"/><rect x="168" y="192" width="8" height="8"/></g><rect x="62" y="62" width="76" height="76" rx="14" fill="#ffffff"/><text x="100" y="111" text-anchor="middle" font-size="30" font-weight="800" fill="#F47B20" font-family="PingFang SC, Microsoft YaHei, sans-serif">群</text></svg></div>
+                <div class="modal-qr-hint">社群二维码 · 长按识别</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* 受控缓动滚动：按距离定时长（0.7s ~ 1.8s），easeInOutCubic，首尾平缓 */
+window.__slowScrollTo = function(target){
+  var sc = document.querySelector('.scroll-area');
+  var nav = document.querySelector('.phone .nav');
+  var navH = nav ? nav.offsetHeight : 0;
+  // 用视口坐标差算目标位置：对嵌套元素也准确；减去吸顶导航高度，让目标标题露在导航下方
+  var end = sc.scrollTop + target.getBoundingClientRect().top - sc.getBoundingClientRect().top - navH;
+  if(end < 0) end = 0;
+  var maxEnd = Math.max(0, sc.scrollHeight - sc.clientHeight);
+  if(end > maxEnd) end = maxEnd;
+  var start = sc.scrollTop;
+  var dist = end - start;
+  if(Math.abs(dist) < 2) return;
+  var dur = Math.max(700, Math.min(1800, Math.abs(dist) * 0.9));
+  var t0 = null;
+  function frame(ts){
+    if(t0 === null) t0 = ts;
+    var p = Math.min(1, (ts - t0) / dur);
+    var e = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2;
+    sc.scrollTop = start + dist * e;
+    if(p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+};
+
+/* 提交成功弹窗 */
+window.__showSuccessModal = function(){
+  var m = document.getElementById('successModal');
+  if(m){ m.classList.add('show'); }
+};
+(function(){
+  var m = document.getElementById('successModal');
+  if(!m){ return; }
+  var close = function(){ m.classList.remove('show'); };
+  m.querySelector('.modal-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if(e.target === m){ close(); } });
+})();
+
+/* 分享按钮：点击弹出底部分享面板，点面板外 / 取消 / 选项均收起 */
+(function(){
+  var fab = document.getElementById('shareFab');
+  var mask = document.getElementById('shareMask');
+  var poster = document.getElementById('posterMask');
+  var wx = document.getElementById('wxMask');
+  if(!fab || !mask){ return; }
+  var close = function(){ mask.classList.remove('show'); };
+  fab.addEventListener('click', function(){ mask.classList.add('show'); });
+  mask.addEventListener('click', function(e){ if(e.target === mask){ close(); } });
+  mask.querySelector('.share-cancel').addEventListener('click', close);
+  var opts = mask.querySelectorAll('.share-opt');
+  Array.prototype.forEach.call(opts, function(btn){
+    btn.addEventListener('click', function(){
+      close();
+      if(btn.id === 'genPoster' && poster){ poster.classList.add('show'); }
+      if(btn.id === 'toWechat' && wx){ wx.classList.add('show'); }
+    });
+  });
+  if(wx){
+    wx.addEventListener('click', function(e){ if(e.target === wx){ wx.classList.remove('show'); } });
+    wx.querySelector('.wx-cancel').addEventListener('click', function(){ wx.classList.remove('show'); });
+  }
+  if(poster){
+    poster.addEventListener('click', function(e){ if(e.target === poster){ poster.classList.remove('show'); } });
+    poster.querySelector('.poster-close').addEventListener('click', function(){ poster.classList.remove('show'); });
+  }
+})();
+
+/* tab 左右滑引导：两端各有 > / < 箭头，起点只显示右箭头、终点只显示左箭头、中间双向都显示 */
+(function(){
+  var nav = document.querySelector('.phone .nav');
+  var track = document.querySelector('.phone .nav-track');
+  var next = document.querySelector('.phone .nav-next');
+  var prev = document.querySelector('.phone .nav-prev');
+  if(!nav || !track || !next || !prev){ return; }
+  var offset = 0;
+  function sync(){
+    var max = Math.max(0, track.scrollWidth - nav.clientWidth);
+    if(offset > max){ offset = max; }
+    if(offset < 0){ offset = 0; }
+    track.style.transform = 'translateX(' + (-offset) + 'px)';
+    prev.classList.toggle('hidden', offset <= 1);
+    next.classList.toggle('hidden', offset >= max - 1);
+  }
+  next.addEventListener('click', function(){ offset += 108; sync(); });
+  prev.addEventListener('click', function(){ offset -= 108; sync(); });
+  window.addEventListener('resize', sync);
+  setTimeout(sync, 60);
+})();
+
+(function(){
+  var sc = document.querySelector('.scroll-area');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.phone .nav a'));
+  function navActivate(el){
+    navLinks.forEach(function(a){a.classList.toggle('active', a === el);});
+  }
+  if(navLinks.length){ navActivate(navLinks[0]); }
+  // 统一接管所有锚点链接（竖排 tab / Hero CTA / 底部报名条），阻止默认跳转并缓动滚动
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.phone a[href^="#"]'));
+  anchors.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var href = a.getAttribute('href');
+      var target = sc.querySelector(href);
+      if(target){ window.__slowScrollTo(target); }
+      var nl = navLinks.filter(function(n){ return n === a; })[0];
+      if(nl){ navActivate(nl); }
+    });
+  });
+  sc.addEventListener('scroll', function(){
+    var navEl = document.querySelector('.phone .nav');
+    var navH = navEl ? navEl.offsetHeight : 0;
+    var line = sc.getBoundingClientRect().top + navH + 8;
+    var navCur = null;
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href');
+      var t = href && href.charAt(0) === '#' ? sc.querySelector(href) : null;
+      if(t && t.getBoundingClientRect().top <= line){ navCur = a; }
+    });
+    if(navCur){ navActivate(navCur); }
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
